@@ -333,6 +333,13 @@
               <pattern id="racket-weave" width="8" height="8" patternUnits="userSpaceOnUse">
                 <path d="M0 2h8M2 0v8" stroke="#b8b7a7" stroke-width=".7" opacity=".65"/>
               </pattern>
+              <pattern id="grass-detail" width="18" height="18" patternUnits="userSpaceOnUse">
+                <path d="M3 14l2-5m5 7 1-6m6 5-2-7" stroke="#89a96f" stroke-width=".8" opacity=".42"/>
+                <circle cx="9" cy="5" r=".7" fill="#d1dc92" opacity=".38"/>
+              </pattern>
+              <pattern id="net-detail" width="14" height="14" patternUnits="userSpaceOnUse">
+                <path d="M0 0h14M0 7h14M0 14h14M0 0v14M7 0v14M14 0v14" fill="none" stroke="#b7b59f" stroke-width=".55" opacity=".7"/>
+              </pattern>
               <filter id="player-shadow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="2.2"/>
               </filter>
@@ -346,52 +353,63 @@
 
             <path d="M150 154h900l148 386H2z" fill="url(#court-grass)"/>
             <path d="M194 172h812l116 350H78z" fill="url(#court-light)"/>
+            <path d="M150 154h900l148 386H2z" fill="url(#grass-detail)" opacity=".72"/>
+            <path d="M194 172h812l116 350H78z" fill="none" stroke="#cfe0a2" stroke-width="1" stroke-dasharray="2 5" opacity=".18"/>
             <path d="M194 172h812l116 350H78z" fill="none" stroke="#f4f1dc" stroke-width="5"/>
             <path d="M600 174v347M132 347h936M350 174v173m500-173v173M222 347v175m756-175v175" fill="none" stroke="#f4f1dc" stroke-width="4"/>
             <path d="M350 347h500" stroke="#f4f1dc" stroke-width="3"/>
 
             <path d="M92 356h1016" stroke="#d8d3b9" stroke-width="12"/>
             <path d="M92 350h1016" stroke="#f9f6e8" stroke-width="3"/>
+            <rect x="92" y="350" width="1016" height="12" fill="url(#net-detail)" opacity=".72"/>
             <path d="M110 356v40m980-40v40" stroke="#e9e4d0" stroke-width="8"/>
             <path d="M95 357h1010v42H95z" fill="url(#crowd)" opacity=".23"/>
 
             <g transform="translate(305 453)">
-              <ellipse cx="0" cy="56" rx="43" ry="8" fill="#153e31" opacity=".32" filter="url(#player-shadow)"/>
-              <path d="M-9 4l-17 42 13 4 22-38M9 8l17 37 13-4L24 0" fill="#f6f2dd" stroke="#cfcdb7" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M-31 45l21 2 4 8h-30zm48 0 21-4 7 11H17z" fill="#f7f3e5" stroke="#d2cfb9" stroke-width="2"/>
-              <path d="M-18-43l-8 43 26 10L8-7 19 9 42 0 24-39 9-50z" fill="url(#federer-shirt)" stroke="#c8c8ae" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M-16-40l20 9 18-12-9-13-25-3z" fill="#204d3a"/>
-              <path d="M-13-31q14 11 34-2" fill="none" stroke="#d7ed77" stroke-width="4"/>
-              <circle cx="1" cy="-69" r="15" fill="url(#skin-federer)"/>
-              <path d="M-14-73q14-22 31-4l-1 9q-14-10-30 2z" fill="#44352e"/>
-              <path d="M-13-61q7 5 18 1" fill="none" stroke="#b86f54" stroke-width="1.5"/>
-              <path d="M-19-40l-25-16-18 17" fill="none" stroke="url(#skin-federer)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M-62-39l-29-47" fill="none" stroke="#7e4b31" stroke-width="5" stroke-linecap="round"/>
-              <ellipse cx="-99" cy="-99" rx="14" ry="24" transform="rotate(-31 -99 -99)" fill="#1f4d3a" stroke="#e9e5d1" stroke-width="4"/>
-              <ellipse cx="-99" cy="-99" rx="10" ry="20" transform="rotate(-31 -99 -99)" fill="url(#racket-weave)" opacity=".9"/>
-              <path d="M17-39l22-22 14-1" fill="none" stroke="url(#skin-federer)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M-14-82h30" stroke="#d7ed77" stroke-width="5" stroke-linecap="round"/>
-              <text x="0" y="-4" text-anchor="middle" fill="#173c31" font-family="system-ui, sans-serif" font-size="10" font-weight="800" letter-spacing="1">RF</text>
+              <ellipse cx="0" cy="38" rx="34" ry="7" fill="#153e31" opacity=".32" filter="url(#player-shadow)"/>
+              <path d="M-10 1l-12 26 11 4 15-28M10 2l10 25 12-3L22-3" fill="#f6f2dd" stroke="#cfcdb7" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-25 28l18 2 3 7h-24zm42-1 16-3 5 9H20z" fill="#f7f3e5" stroke="#d2cfb9" stroke-width="2"/>
+              <path d="M-18-34l-7 35 24 5L8-3l11 9 20-8L23-30l-12-9z" fill="url(#federer-shirt)" stroke="#c8c8ae" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-16-31l20 7 17-10-8-11-22-2z" fill="#204d3a"/>
+              <path d="M-11-24q12 9 29-1" fill="none" stroke="#d7ed77" stroke-width="4"/>
+              <circle cx="1" cy="-67" r="24" fill="url(#skin-federer)" stroke="#b47b60" stroke-width="2"/>
+              <path d="M-22-77q7-24 29-17 13 4 16 14l-3 8q-17-13-42-5z" fill="#44352e"/>
+              <path d="M-13-69q6-5 12 0m10-1q7-4 12 1" fill="none" stroke="#5b4638" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="-7" cy="-63" r="2" fill="#3e332e"/>
+              <circle cx="12" cy="-63" r="2" fill="#3e332e"/>
+              <path d="M4-61l-5 10 8 1" fill="#b77a5e" stroke="#a66c53" stroke-width="1"/>
+              <path d="M-7-47q10 8 20-1" fill="#f2d0a9" stroke="#9e6250" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M-19-31l-24-14-17 14" fill="none" stroke="url(#skin-federer)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-60-31l-27-42" fill="none" stroke="#7e4b31" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="-96" cy="-87" rx="16" ry="27" transform="rotate(-31 -96 -87)" fill="#1f4d3a" stroke="#e9e5d1" stroke-width="4"/>
+              <ellipse cx="-96" cy="-87" rx="12" ry="23" transform="rotate(-31 -96 -87)" fill="url(#racket-weave)" opacity=".95"/>
+              <path d="M17-31l20-19 14-1" fill="none" stroke="url(#skin-federer)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-21-89h42" stroke="#d7ed77" stroke-width="6" stroke-linecap="round"/>
+              <text x="0" y="-12" text-anchor="middle" fill="#173c31" font-family="system-ui, sans-serif" font-size="9" font-weight="800" letter-spacing="1">RF</text>
             </g>
 
             <g transform="translate(896 453) scale(-1 1)">
-              <ellipse cx="0" cy="56" rx="43" ry="8" fill="#153e31" opacity=".32" filter="url(#player-shadow)"/>
-              <path d="M-9 4l-17 42 13 4 22-38M9 8l17 37 13-4L24 0" fill="#f7f4e7" stroke="#d1ceb8" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M-31 45l21 2 4 8h-30zm48 0 21-4 7 11H17z" fill="#f7f3e5" stroke="#d2cfb9" stroke-width="2"/>
-              <path d="M-19-43l-8 43 26 10L8-7 19 9 42 0 24-39 9-50z" fill="url(#panatta-shirt)" stroke="#762625" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M-18-39l12 6 13-8-7-10-17 1z" fill="#f1eee0"/>
-              <path d="M-2-43l10 4 9 7-7-15z" fill="#16805d"/>
-              <circle cx="1" cy="-69" r="15" fill="url(#skin-panatta)"/>
-              <path d="M-15-73q11-20 29-8l3 9q-13-7-30 4z" fill="#76503b"/>
-              <path d="M-13-61q8 5 17 1" fill="none" stroke="#b4775e" stroke-width="1.5"/>
-              <path d="M-19-40l-25-16-18 17" fill="none" stroke="url(#skin-panatta)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M-62-39l-29-47" fill="none" stroke="#7e4b31" stroke-width="5" stroke-linecap="round"/>
-              <ellipse cx="-99" cy="-99" rx="14" ry="24" transform="rotate(-31 -99 -99)" fill="#3a2b25" stroke="#eee8cf" stroke-width="4"/>
-              <ellipse cx="-99" cy="-99" rx="10" ry="20" transform="rotate(-31 -99 -99)" fill="url(#racket-weave)" opacity=".9"/>
-              <path d="M17-39l22-22 14-1" fill="none" stroke="url(#skin-panatta)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M-12-82h28" stroke="#16805d" stroke-width="5" stroke-linecap="round"/>
-              <path d="M-12-84h28" stroke="#f7f3e5" stroke-width="2"/>
-              <text x="0" y="-4" text-anchor="middle" fill="#fff7ea" font-family="system-ui, sans-serif" font-size="10" font-weight="800" letter-spacing="1">AP</text>
+              <ellipse cx="0" cy="38" rx="34" ry="7" fill="#153e31" opacity=".32" filter="url(#player-shadow)"/>
+              <path d="M-10 1l-12 26 11 4 15-28M10 2l10 25 12-3L22-3" fill="#f7f4e7" stroke="#d1ceb8" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-25 28l18 2 3 7h-24zm42-1 16-3 5 9H20z" fill="#f7f3e5" stroke="#d2cfb9" stroke-width="2"/>
+              <path d="M-19-34l-7 35 24 5L8-3l11 9 20-8L23-30l-12-9z" fill="url(#panatta-shirt)" stroke="#762625" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-18-30l12 6 13-8-7-10-17 1z" fill="#f1eee0"/>
+              <path d="M-2-34l10 4 9 7-7-15z" fill="#16805d"/>
+              <circle cx="1" cy="-67" r="24" fill="url(#skin-panatta)" stroke="#ad765b" stroke-width="2"/>
+              <path d="M-20-76q9-22 31-15 14 5 15 15l-4 7q-16-11-42-7z" fill="#76503b"/>
+              <path d="M-13-69q6-5 12 0m10-1q7-4 12 1" fill="none" stroke="#684738" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="-7" cy="-63" r="2" fill="#41312b"/>
+              <circle cx="12" cy="-63" r="2" fill="#41312b"/>
+              <path d="M4-61l-5 10 8 1" fill="#c28b70" stroke="#a66e58" stroke-width="1"/>
+              <path d="M-8-47q11 9 21-1" fill="#edc29b" stroke="#9e6956" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M-19-31l-24-14-17 14" fill="none" stroke="url(#skin-panatta)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-60-31l-27-42" fill="none" stroke="#7e4b31" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="-96" cy="-87" rx="16" ry="27" transform="rotate(-31 -96 -87)" fill="#3a2b25" stroke="#eee8cf" stroke-width="4"/>
+              <ellipse cx="-96" cy="-87" rx="12" ry="23" transform="rotate(-31 -96 -87)" fill="url(#racket-weave)" opacity=".95"/>
+              <path d="M17-31l20-19 14-1" fill="none" stroke="url(#skin-panatta)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-18-89h36" stroke="#16805d" stroke-width="6" stroke-linecap="round"/>
+              <path d="M-18-91h36" stroke="#f7f3e5" stroke-width="2"/>
+              <text x="0" y="-12" text-anchor="middle" fill="#fff7ea" font-family="system-ui, sans-serif" font-size="9" font-weight="800" letter-spacing="1">AP</text>
             </g>
 
             <g class="ball-flight">
