@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <title>Un palleggio tra campioni — Racchette in campo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #173c31;
+        background: #f5f2e9;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --green: #164b3b;
+        --lime: #d7ed77;
+        --cream: #f5f2e9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+      }
+
+      .page {
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+      }
+
+      .topbar {
+        display: flex;
+        width: min(1120px, calc(100% - 48px));
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 auto;
+        padding: 26px 0;
+        border-bottom: 1px solid rgb(23 60 49 / 12%);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--green);
+        font-size: 0.9rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--lime);
+        font-size: 0.8rem;
+      }
+
+      .topbar-note {
+        color: #64736a;
+        font-size: 0.76rem;
+        font-weight: 650;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      main {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+      }
+
+      .intro {
+        width: min(820px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: clamp(42px, 8vh, 86px) 0 38px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 16px;
+        color: #668036;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.6rem, 7vw, 5.3rem);
+        font-weight: 500;
+        letter-spacing: -0.065em;
+        line-height: 0.98;
+      }
+
+      .intro-copy {
+        max-width: 490px;
+        margin: 20px auto 0;
+        color: #637168;
+        font-size: clamp(0.95rem, 2vw, 1.08rem);
+        line-height: 1.65;
+      }
+
+      .rally {
+        width: min(1120px, calc(100% - 40px));
+        margin: auto auto 30px;
+        padding: clamp(18px, 3vw, 32px);
+        overflow: hidden;
+        border-radius: 24px;
+        background: #e8e5d9;
+        box-shadow: 0 20px 60px rgb(23 60 49 / 9%);
+      }
+
+      .rally-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0 4px 18px;
+      }
+
+      .rally-heading h2 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+      }
+
+      .live-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #64736a;
+        font-size: 0.72rem;
+        font-weight: 750;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .live-label::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #86a83e;
+        content: "";
+      }
+
+      .court {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+        background: #214f3a;
+      }
+
+      .players {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 17px 5px 0;
+      }
+
+      .player {
+        display: grid;
+        gap: 3px;
+      }
+
+      .player:last-child {
+        text-align: right;
+      }
+
+      .player-name {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
+      }
+
+      .player-era {
+        color: #718078;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      footer {
+        padding: 0 20px 24px;
+        color: #879188;
+        font-size: 0.72rem;
+        text-align: center;
+      }
+
+      @media (max-width: 600px) {
+        .topbar {
+          width: calc(100% - 32px);
+          padding: 19px 0;
+        }
+
+        .topbar-note {
+          max-width: 125px;
+          font-size: 0.63rem;
+          text-align: right;
+        }
+
+        .intro {
+          padding-bottom: 28px;
+        }
+
+        .rally {
+          width: calc(100% - 24px);
+          padding: 14px;
+          border-radius: 18px;
+        }
+
+        .court {
+          min-height: 190px;
+          object-fit: cover;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ball-flight {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Racchette in campo, home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>racchette in campo</span>
+        </a>
+        <span class="topbar-note">Passione da tramandare</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">Erba, eleganza e grandi scambi</p>
+          <h1 id="page-title">Il tennis è<br>un gioco infinito.</h1>
+          <p class="intro-copy">
+            Due generazioni, un campo leggendario e una pallina che non smette
+            mai di viaggiare.
+          </p>
+        </section>
+
+        <section class="rally" aria-labelledby="rally-title">
+          <div class="rally-heading">
+            <h2 id="rally-title">Un palleggio tra campioni</h2>
+            <span class="live-label">Scambio in corso</span>
+          </div>
+
+          <svg
+            class="court"
+            viewBox="0 0 1200 540"
+            role="img"
+            aria-labelledby="court-title court-description"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="court-title">Roger Federer e Adriano Panatta palleggiano su un campo in erba</title>
+            <desc id="court-description">
+              Illustrazione di un campo da tennis ispirato a Wimbledon, con due giocatori
+              ai lati della rete e una pallina gialla che attraversa il campo.
+            </desc>
+            <defs>
+              <linearGradient id="court-grass" x1="0" x2="0.9" y1="0" y2="1">
+                <stop offset="0" stop-color="#478051"/>
+                <stop offset="1" stop-color="#1b543c"/>
+              </linearGradient>
+              <linearGradient id="court-light" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#4f8e57"/>
+                <stop offset="1" stop-color="#327347"/>
+              </linearGradient>
+              <pattern id="crowd" width="46" height="28" patternUnits="userSpaceOnUse">
+                <circle cx="7" cy="11" r="4" fill="#d9d4b8"/>
+                <circle cx="22" cy="8" r="4" fill="#a5b88a"/>
+                <circle cx="38" cy="13" r="4" fill="#ebe4cf"/>
+                <path d="M2 27v-7m15 8v-9m15 9v-7m12 7v-8" stroke="#b7c59d" stroke-width="3"/>
+              </pattern>
+            </defs>
+
+            <rect width="1200" height="540" fill="#1e4938"/>
+            <path d="M0 0h1200v119H0z" fill="#294f3b"/>
+            <path d="M0 24h1200v95H0z" fill="url(#crowd)" opacity=".8"/>
+            <path d="M0 111h1200v16H0z" fill="#e2dfca"/>
+            <path d="M0 127h1200v10H0z" fill="#77866a"/>
+
+            <path d="M150 154h900l148 386H2z" fill="url(#court-grass)"/>
+            <path d="M194 172h812l116 350H78z" fill="url(#court-light)"/>
+            <path d="M194 172h812l116 350H78z" fill="none" stroke="#f4f1dc" stroke-width="5"/>
+            <path d="M600 174v347M132 347h936M350 174v173m500-173v173M222 347v175m756-175v175" fill="none" stroke="#f4f1dc" stroke-width="4"/>
+            <path d="M350 347h500" stroke="#f4f1dc" stroke-width="3"/>
+
+            <path d="M92 356h1016" stroke="#d8d3b9" stroke-width="12"/>
+            <path d="M92 350h1016" stroke="#f9f6e8" stroke-width="3"/>
+            <path d="M110 356v40m980-40v40" stroke="#e9e4d0" stroke-width="8"/>
+            <path d="M95 357h1010v42H95z" fill="url(#crowd)" opacity=".23"/>
+
+            <g transform="translate(305 453)">
+              <ellipse cx="0" cy="56" rx="38" ry="7" fill="#153e31" opacity=".3"/>
+              <path d="M-9 4l-17 42 13 4 22-38M9 8l17 37 13-4L24 0" fill="#f3f0e2" stroke="#d9d7c8" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-31 45l21 2 4 8h-30zm48 0 21-4 7 11H17z" fill="#f1eee0"/>
+              <path d="M-18-43l-8 43 26 10L8-7 19 9 42 0 24-39 9-50z" fill="#f4f1e4" stroke="#d9d7c8" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-16-40l20 9 18-12-9-13-25-3z" fill="#a8b7a3"/>
+              <circle cx="1" cy="-69" r="15" fill="#c88e69"/>
+              <path d="M-15-72q14-24 32-4l-2 8q-13-11-29 1z" fill="#44352e"/>
+              <path d="M-19-40l-25-16-18 17" fill="none" stroke="#c88e69" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-62-39l-29-47" fill="none" stroke="#d9d7c8" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="-99" cy="-99" rx="13" ry="23" transform="rotate(-31 -99 -99)" fill="none" stroke="#e8e4d3" stroke-width="4"/>
+              <path d="M-111-117l24 36m-30-28 25 36m-18-45 26 38" stroke="#d2cfbf" stroke-width="1.5"/>
+              <path d="M17-39l22-22 14-1" fill="none" stroke="#c88e69" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <g transform="translate(896 453) scale(-1 1)">
+              <ellipse cx="0" cy="56" rx="38" ry="7" fill="#153e31" opacity=".3"/>
+              <path d="M-9 4l-17 42 13 4 22-38M9 8l17 37 13-4L24 0" fill="#f4f1e4" stroke="#d9d7c8" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-31 45l21 2 4 8h-30zm48 0 21-4 7 11H17z" fill="#f1eee0"/>
+              <path d="M-19-43l-8 43 26 10L8-7 19 9 42 0 24-39 9-50z" fill="#fffdf3" stroke="#dedbcd" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-18-39l12 6 13-8-7-10-17 1z" fill="#d7ed77"/>
+              <circle cx="1" cy="-69" r="15" fill="#d5a27f"/>
+              <path d="M-15-73q11-20 29-8l3 9q-13-7-30 4z" fill="#76503b"/>
+              <path d="M-19-40l-25-16-18 17" fill="none" stroke="#d5a27f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-62-39l-29-47" fill="none" stroke="#d9d7c8" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="-99" cy="-99" rx="13" ry="23" transform="rotate(-31 -99 -99)" fill="none" stroke="#e8e4d3" stroke-width="4"/>
+              <path d="M-111-117l24 36m-30-28 25 36m-18-45 26 38" stroke="#d2cfbf" stroke-width="1.5"/>
+              <path d="M17-39l22-22 14-1" fill="none" stroke="#d5a27f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <g class="ball-flight">
+              <circle r="10" fill="#d7ed77" stroke="#f4f6c4" stroke-width="2"/>
+              <path d="M-6-7q13 7 12 16M-10-3q10 8 8 15" fill="none" stroke="#a8bf51" stroke-width="1.5"/>
+              <animateMotion
+                dur="2.5s"
+                repeatCount="indefinite"
+                path="M 405 326 Q 600 112 795 326 Q 600 112 405 326"
+              />
+            </g>
+
+            <g fill="#f7f3e7" font-family="Georgia, serif" text-anchor="middle">
+              <text x="600" y="46" font-size="17" letter-spacing="5">THE CHAMPIONSHIPS</text>
+              <text x="600" y="71" font-family="system-ui, sans-serif" font-size="10" letter-spacing="3">LONDON · CENTRE COURT</text>
+            </g>
+          </svg>
+
+          <div class="players" aria-label="Giocatori">
+            <div class="player">
+              <span class="player-name">Roger Federer</span>
+              <span class="player-era">Eleganza senza tempo</span>
+            </div>
+            <div class="player">
+              <span class="player-name">Adriano Panatta</span>
+              <span class="player-era">Il tennis italiano</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>Una scena illustrata, ispirata alla magia del tennis sull’erba.</footer>
+    </div>
+  </body>
+</html>
