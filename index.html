@@ -187,6 +187,26 @@
         font-size: clamp(1rem, 2.5vw, 1.25rem);
       }
 
+      .player-federer .player-name::before,
+      .player-panatta .player-name::before {
+        width: 10px;
+        height: 10px;
+        display: inline-block;
+        margin-right: 8px;
+        border: 2px solid rgb(23 60 49 / 14%);
+        border-radius: 50%;
+        content: "";
+        vertical-align: 0.08em;
+      }
+
+      .player-federer .player-name::before {
+        background: #204d3a;
+      }
+
+      .player-panatta .player-name::before {
+        background: #a93631;
+      }
+
       .player-era {
         color: #718078;
         font-size: 0.72rem;
@@ -290,6 +310,32 @@
                 <circle cx="38" cy="13" r="4" fill="#ebe4cf"/>
                 <path d="M2 27v-7m15 8v-9m15 9v-7m12 7v-8" stroke="#b7c59d" stroke-width="3"/>
               </pattern>
+              <linearGradient id="federer-shirt" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#f5f0d9"/>
+                <stop offset=".7" stop-color="#e8e3c9"/>
+                <stop offset="1" stop-color="#cfd0b1"/>
+              </linearGradient>
+              <linearGradient id="panatta-shirt" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#c94f43"/>
+                <stop offset=".65" stop-color="#a93631"/>
+                <stop offset="1" stop-color="#7f2928"/>
+              </linearGradient>
+              <linearGradient id="skin-federer" x1="0" x2="1">
+                <stop offset="0" stop-color="#d9a47b"/>
+                <stop offset=".7" stop-color="#c88e69"/>
+                <stop offset="1" stop-color="#ad7357"/>
+              </linearGradient>
+              <linearGradient id="skin-panatta" x1="0" x2="1">
+                <stop offset="0" stop-color="#e2b18b"/>
+                <stop offset=".7" stop-color="#d5a27f"/>
+                <stop offset="1" stop-color="#b87d61"/>
+              </linearGradient>
+              <pattern id="racket-weave" width="8" height="8" patternUnits="userSpaceOnUse">
+                <path d="M0 2h8M2 0v8" stroke="#b8b7a7" stroke-width=".7" opacity=".65"/>
+              </pattern>
+              <filter id="player-shadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.2"/>
+              </filter>
             </defs>
 
             <rect width="1200" height="540" fill="#1e4938"/>
@@ -310,33 +356,42 @@
             <path d="M95 357h1010v42H95z" fill="url(#crowd)" opacity=".23"/>
 
             <g transform="translate(305 453)">
-              <ellipse cx="0" cy="56" rx="38" ry="7" fill="#153e31" opacity=".3"/>
-              <path d="M-9 4l-17 42 13 4 22-38M9 8l17 37 13-4L24 0" fill="#f3f0e2" stroke="#d9d7c8" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M-31 45l21 2 4 8h-30zm48 0 21-4 7 11H17z" fill="#f1eee0"/>
-              <path d="M-18-43l-8 43 26 10L8-7 19 9 42 0 24-39 9-50z" fill="#f4f1e4" stroke="#d9d7c8" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M-16-40l20 9 18-12-9-13-25-3z" fill="#a8b7a3"/>
-              <circle cx="1" cy="-69" r="15" fill="#c88e69"/>
-              <path d="M-15-72q14-24 32-4l-2 8q-13-11-29 1z" fill="#44352e"/>
-              <path d="M-19-40l-25-16-18 17" fill="none" stroke="#c88e69" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M-62-39l-29-47" fill="none" stroke="#d9d7c8" stroke-width="4" stroke-linecap="round"/>
-              <ellipse cx="-99" cy="-99" rx="13" ry="23" transform="rotate(-31 -99 -99)" fill="none" stroke="#e8e4d3" stroke-width="4"/>
-              <path d="M-111-117l24 36m-30-28 25 36m-18-45 26 38" stroke="#d2cfbf" stroke-width="1.5"/>
-              <path d="M17-39l22-22 14-1" fill="none" stroke="#c88e69" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="0" cy="56" rx="43" ry="8" fill="#153e31" opacity=".32" filter="url(#player-shadow)"/>
+              <path d="M-9 4l-17 42 13 4 22-38M9 8l17 37 13-4L24 0" fill="#f6f2dd" stroke="#cfcdb7" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-31 45l21 2 4 8h-30zm48 0 21-4 7 11H17z" fill="#f7f3e5" stroke="#d2cfb9" stroke-width="2"/>
+              <path d="M-18-43l-8 43 26 10L8-7 19 9 42 0 24-39 9-50z" fill="url(#federer-shirt)" stroke="#c8c8ae" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-16-40l20 9 18-12-9-13-25-3z" fill="#204d3a"/>
+              <path d="M-13-31q14 11 34-2" fill="none" stroke="#d7ed77" stroke-width="4"/>
+              <circle cx="1" cy="-69" r="15" fill="url(#skin-federer)"/>
+              <path d="M-14-73q14-22 31-4l-1 9q-14-10-30 2z" fill="#44352e"/>
+              <path d="M-13-61q7 5 18 1" fill="none" stroke="#b86f54" stroke-width="1.5"/>
+              <path d="M-19-40l-25-16-18 17" fill="none" stroke="url(#skin-federer)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-62-39l-29-47" fill="none" stroke="#7e4b31" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="-99" cy="-99" rx="14" ry="24" transform="rotate(-31 -99 -99)" fill="#1f4d3a" stroke="#e9e5d1" stroke-width="4"/>
+              <ellipse cx="-99" cy="-99" rx="10" ry="20" transform="rotate(-31 -99 -99)" fill="url(#racket-weave)" opacity=".9"/>
+              <path d="M17-39l22-22 14-1" fill="none" stroke="url(#skin-federer)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-14-82h30" stroke="#d7ed77" stroke-width="5" stroke-linecap="round"/>
+              <text x="0" y="-4" text-anchor="middle" fill="#173c31" font-family="system-ui, sans-serif" font-size="10" font-weight="800" letter-spacing="1">RF</text>
             </g>
 
             <g transform="translate(896 453) scale(-1 1)">
-              <ellipse cx="0" cy="56" rx="38" ry="7" fill="#153e31" opacity=".3"/>
-              <path d="M-9 4l-17 42 13 4 22-38M9 8l17 37 13-4L24 0" fill="#f4f1e4" stroke="#d9d7c8" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M-31 45l21 2 4 8h-30zm48 0 21-4 7 11H17z" fill="#f1eee0"/>
-              <path d="M-19-43l-8 43 26 10L8-7 19 9 42 0 24-39 9-50z" fill="#fffdf3" stroke="#dedbcd" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M-18-39l12 6 13-8-7-10-17 1z" fill="#d7ed77"/>
-              <circle cx="1" cy="-69" r="15" fill="#d5a27f"/>
+              <ellipse cx="0" cy="56" rx="43" ry="8" fill="#153e31" opacity=".32" filter="url(#player-shadow)"/>
+              <path d="M-9 4l-17 42 13 4 22-38M9 8l17 37 13-4L24 0" fill="#f7f4e7" stroke="#d1ceb8" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-31 45l21 2 4 8h-30zm48 0 21-4 7 11H17z" fill="#f7f3e5" stroke="#d2cfb9" stroke-width="2"/>
+              <path d="M-19-43l-8 43 26 10L8-7 19 9 42 0 24-39 9-50z" fill="url(#panatta-shirt)" stroke="#762625" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M-18-39l12 6 13-8-7-10-17 1z" fill="#f1eee0"/>
+              <path d="M-2-43l10 4 9 7-7-15z" fill="#16805d"/>
+              <circle cx="1" cy="-69" r="15" fill="url(#skin-panatta)"/>
               <path d="M-15-73q11-20 29-8l3 9q-13-7-30 4z" fill="#76503b"/>
-              <path d="M-19-40l-25-16-18 17" fill="none" stroke="#d5a27f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M-62-39l-29-47" fill="none" stroke="#d9d7c8" stroke-width="4" stroke-linecap="round"/>
-              <ellipse cx="-99" cy="-99" rx="13" ry="23" transform="rotate(-31 -99 -99)" fill="none" stroke="#e8e4d3" stroke-width="4"/>
-              <path d="M-111-117l24 36m-30-28 25 36m-18-45 26 38" stroke="#d2cfbf" stroke-width="1.5"/>
-              <path d="M17-39l22-22 14-1" fill="none" stroke="#d5a27f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-13-61q8 5 17 1" fill="none" stroke="#b4775e" stroke-width="1.5"/>
+              <path d="M-19-40l-25-16-18 17" fill="none" stroke="url(#skin-panatta)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-62-39l-29-47" fill="none" stroke="#7e4b31" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="-99" cy="-99" rx="14" ry="24" transform="rotate(-31 -99 -99)" fill="#3a2b25" stroke="#eee8cf" stroke-width="4"/>
+              <ellipse cx="-99" cy="-99" rx="10" ry="20" transform="rotate(-31 -99 -99)" fill="url(#racket-weave)" opacity=".9"/>
+              <path d="M17-39l22-22 14-1" fill="none" stroke="url(#skin-panatta)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-12-82h28" stroke="#16805d" stroke-width="5" stroke-linecap="round"/>
+              <path d="M-12-84h28" stroke="#f7f3e5" stroke-width="2"/>
+              <text x="0" y="-4" text-anchor="middle" fill="#fff7ea" font-family="system-ui, sans-serif" font-size="10" font-weight="800" letter-spacing="1">AP</text>
             </g>
 
             <g class="ball-flight">
@@ -356,11 +411,11 @@
           </svg>
 
           <div class="players" aria-label="Giocatori">
-            <div class="player">
+            <div class="player player-federer">
               <span class="player-name">Roger Federer</span>
               <span class="player-era">Eleganza senza tempo</span>
             </div>
-            <div class="player">
+            <div class="player player-panatta">
               <span class="player-name">Adriano Panatta</span>
               <span class="player-era">Il tennis italiano</span>
             </div>
